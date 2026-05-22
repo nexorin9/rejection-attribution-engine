@@ -1,0 +1,6 @@
+networkx>=3.1
+click>=8.0
+pydantic>=2.0
+graphviz
+pytest>=7.0
+python-dotenv>=1.0

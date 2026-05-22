@@ -1,0 +1,4 @@
+patient_id,main_diagnosis,surgery_code,admission_date
+P001,肺炎,,2024-01-10
+P002,阑尾炎,S001,2024-01-12
+P003,支气管炎,,2024-01-14

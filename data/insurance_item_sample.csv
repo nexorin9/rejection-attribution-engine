@@ -1,0 +1,5 @@
+his_item_code,insurance_item_code,item_name,category
+H001,I001,检查费,检查
+H002,I002,化验费,检验
+H003,I003,手术费,手术
+H004,I004,药品费,药品

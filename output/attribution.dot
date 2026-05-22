@@ -1,0 +1,48 @@
+digraph RejectionAttribution {
+    rankdir=LR;
+    node [fontname="SimHei"];
+    edge [fontname="SimHei"];
+
+    "REJECTION:P001" [label="拒付\nP001\n¥500.0" shape=box style=filled fillcolor="#FF6B6B"];
+    "DEPT:内科" [label="科室:内科" shape=doubleoctagon style=filled fillcolor="#96CEB4"];
+    "DOCTOR:D001" [label="医生:D001" shape=circle style=filled fillcolor="#FFEAA7"];
+    "HIS_ITEM:P001:H001" [label="检查费\n¥100.0×5.0" shape=ellipse style=filled fillcolor="#4ECDC4"];
+    "INSURANCE_ITEM:I001" [label="检查费\n[I001]" shape=diamond style=filled fillcolor="#45B7D1"];
+    "HIS_ITEM:P001:H002" [label="化验费\n¥50.0×2.0" shape=ellipse style=filled fillcolor="#4ECDC4"];
+    "INSURANCE_ITEM:I002" [label="化验费\n[I002]" shape=diamond style=filled fillcolor="#45B7D1"];
+    "REJECTION:P002" [label="拒付\nP002\n¥300.0" shape=box style=filled fillcolor="#FF6B6B"];
+    "DEPT:外科" [label="科室:外科" shape=doubleoctagon style=filled fillcolor="#96CEB4"];
+    "DOCTOR:D002" [label="医生:D002" shape=circle style=filled fillcolor="#FFEAA7"];
+    "HIS_ITEM:P002:H003" [label="手术费\n¥150.0×2.0" shape=ellipse style=filled fillcolor="#4ECDC4"];
+    "INSURANCE_ITEM:I003" [label="手术费\n[I003]" shape=diamond style=filled fillcolor="#45B7D1"];
+    "REJECTION:P003" [label="拒付\nP003\n¥800.0" shape=box style=filled fillcolor="#FF6B6B"];
+    "DEPT:儿科" [label="科室:儿科" shape=doubleoctagon style=filled fillcolor="#96CEB4"];
+    "DOCTOR:D003" [label="医生:D003" shape=circle style=filled fillcolor="#FFEAA7"];
+    "HIS_ITEM:P003:H001" [label="检查费\n¥100.0×8.0" shape=ellipse style=filled fillcolor="#4ECDC4"];
+    "HIS_ITEM:P003:H004" [label="药品费\n¥30.0×5.0" shape=ellipse style=filled fillcolor="#4ECDC4"];
+    "INSURANCE_ITEM:I004" [label="药品费\n[I004]" shape=diamond style=filled fillcolor="#45B7D1"];
+
+    "REJECTION:P001" -> "DEPT:内科" [label="ATTRIBUTED_TO ¥500.0"];
+    "REJECTION:P001" -> "HIS_ITEM:P001:H001" [label="CAUSED_BY ¥500.0"];
+    "REJECTION:P001" -> "HIS_ITEM:P001:H002" [label="CAUSED_BY ¥100.0"];
+    "HIS_ITEM:P001:H001" -> "DEPT:内科" [label="BILLING ¥500.0"];
+    "HIS_ITEM:P001:H001" -> "INSURANCE_ITEM:I001" [label="MAPPED_TO"];
+    "HIS_ITEM:P001:H001" -> "DOCTOR:D001" [label="PERFORMED_BY"];
+    "HIS_ITEM:P001:H002" -> "DEPT:内科" [label="BILLING ¥100.0"];
+    "HIS_ITEM:P001:H002" -> "INSURANCE_ITEM:I002" [label="MAPPED_TO"];
+    "HIS_ITEM:P001:H002" -> "DOCTOR:D001" [label="PERFORMED_BY"];
+    "REJECTION:P002" -> "DEPT:外科" [label="ATTRIBUTED_TO ¥300.0"];
+    "REJECTION:P002" -> "HIS_ITEM:P002:H003" [label="CAUSED_BY ¥300.0"];
+    "HIS_ITEM:P002:H003" -> "DEPT:外科" [label="BILLING ¥300.0"];
+    "HIS_ITEM:P002:H003" -> "INSURANCE_ITEM:I003" [label="MAPPED_TO"];
+    "HIS_ITEM:P002:H003" -> "DOCTOR:D002" [label="PERFORMED_BY"];
+    "REJECTION:P003" -> "DEPT:儿科" [label="ATTRIBUTED_TO ¥800.0"];
+    "REJECTION:P003" -> "HIS_ITEM:P003:H001" [label="CAUSED_BY ¥800.0"];
+    "REJECTION:P003" -> "HIS_ITEM:P003:H004" [label="CAUSED_BY ¥150.0"];
+    "HIS_ITEM:P003:H001" -> "DEPT:儿科" [label="BILLING ¥800.0"];
+    "HIS_ITEM:P003:H001" -> "INSURANCE_ITEM:I001" [label="MAPPED_TO"];
+    "HIS_ITEM:P003:H001" -> "DOCTOR:D003" [label="PERFORMED_BY"];
+    "HIS_ITEM:P003:H004" -> "DEPT:儿科" [label="BILLING ¥150.0"];
+    "HIS_ITEM:P003:H004" -> "INSURANCE_ITEM:I004" [label="MAPPED_TO"];
+    "HIS_ITEM:P003:H004" -> "DOCTOR:D003" [label="PERFORMED_BY"];
+}
